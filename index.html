@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Intro — Haseeb Sahil</title>
+  <meta name="description" content="Haseeb Sahil — Personal Intro, Skills & Contact."/>
+  <link rel="icon" href="https://i.supaimg.com/f07aa201-1c49-49ba-9b46-d46d9d28c17f.jpg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --glass-bg: rgba(255,255,255,0.7); --glass-border: rgba(0,0,0,0.08); }
+    [data-theme="dark"] { --glass-bg: rgba(0,0,0,0.45); --glass-border: rgba(255,255,255,0.08); }
+    body { font-family: Inter, sans-serif; background: linear-gradient(135deg,#f0f4f8,#ffffff); scroll-behavior: smooth; }
+    [data-theme="dark"] body { background: linear-gradient(135deg,#0f1724,#111827); color: #e5e7eb; }
+    .glass { background-color: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); }
+    .hover-lift:hover { transform: translateY(-6px); transition: 0.25s; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .skill-badge { font-weight: 600; padding: .35rem .7rem; border-radius: 999px; font-size: 0.85rem; }
+    #backToTop { position: fixed; bottom: 20px; right: 20px; display: none; z-index: 50; }
+  </style>
+</head>
+<body data-theme="light" class="antialiased text-gray-800">
+
+  <!-- Header -->
+  <header class="w-full py-4 px-6 max-w-5xl mx-auto glass shadow-sm border-b border-gray-200 dark:border-gray-700">
+    <div class="flex items-center justify-between">
+      <a href="#" onclick="location.reload()" 
+         class="text-base font-semibold text-black dark:text-white tracking-wide hover:opacity-80 transition">
+        ⚡ Haseeb Sahil
+      </a>
+      <button id="themeToggle" 
+              class="px-3 py-2 rounded-lg glass hover-lift" 
+              aria-label="Toggle theme">
+        <i class="fa-regular fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+ <!-- Hero -->
+<main class="flex flex-col items-center justify-center px-4 max-w-3xl mx-auto py-12">
+  <section class="glass w-full rounded-3xl p-8 text-center hover-lift">
+    <img src="https://i.supaimg.com/f07aa201-1c49-49ba-9b46-d46d9d28c17f.jpg" alt="Profile" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover"/>
+    <h1 class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500">
+      Haseeb Sahil
+    </h1>
+    <p class="mt-2 text-lg text-gray-600 dark:text-gray-300 h-6">
+      <span id="typing"></span>
+    </p>
+    <a href="#contact" class="mt-4 inline-block px-5 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl hover:opacity-90">
+      Contact Me
+    </a>
+  </section>
+</main>
+
+<!-- Typing Script -->
+<script>
+  const typingElement = document.getElementById("typing");
+  const phrases = [
+    "⚡ Creative Thinker",
+    "🌍 Explorer of Ideas",
+    "📚 Lifelong Learner",
+    "💡 Problem Solver"
+  ];
+  let i = 0, j = 0, currentPhrase = [], isDeleting = false;
+
+  function loop() {
+    typingElement.innerHTML = currentPhrase.join("");
+    if (i < phrases.length) {
+      if (!isDeleting && j <= phrases[i].length) {
+        currentPhrase.push(phrases[i][j]);
+        j++;
+      }
+      if (isDeleting && j > 0) {
+        currentPhrase.pop();
+        j--;
+      }
+      if (j === phrases[i].length) {
+        isDeleting = true;
+        setTimeout(loop, 1200); // pause before delete
+        return;
+      }
+      if (isDeleting && j === 0) {
+        currentPhrase = [];
+        isDeleting = false;
+        i++;
+        if (i === phrases.length) i = 0;
+      }
+    }
+    setTimeout(loop, isDeleting ? 50 : 120);
+  }
+  loop();
+</script>
+
+    <!-- About -->
+    <section class="w-full mt-12 glass p-6 rounded-2xl hover-lift">
+      <h2 class="text-xl font-semibold">About Me</h2>
+      <p class="mt-2 text-gray-600 dark:text-gray-300">
+        Salaam! Main Haseeb hoon. Mujhe nayi technology seekhna, creative ideas explore karna aur logon se connect rehna pasand hai. 
+        Ye page sirf ek chhota sa intro hai — jaise ek digital visiting card.
+      </p>
+    </section>
+
+    <!-- Skills -->
+    <section class="w-full mt-8 glass p-6 rounded-2xl hover-lift">
+      <h2 class="text-xl font-semibold">My Interests & Skills</h2>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <span class="skill-badge bg-blue-50">Problem Solving</span>
+        <span class="skill-badge bg-green-50">Communication</span>
+        <span class="skill-badge bg-purple-50">Creativity</span>
+        <span class="skill-badge bg-yellow-50">Teamwork</span>
+        <span class="skill-badge bg-pink-50">Adaptability</span>
+      </div>
+    </section>
+
+    <!-- Contact -->
+<!-- Contact -->
+<section id="contact" class="w-full mt-8 glass p-6 rounded-2xl hover-lift text-center">
+  <h3 class="text-lg font-semibold">Contact Me</h3>
+  <p class="mt-2 text-gray-600 dark:text-gray-300">You can reach me directly:</p>
+  <div class="mt-4 flex flex-wrap gap-3 justify-center">
+    <a href="https://t.me/Haseeb_Contact_Bot" target="_blank" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-400 to-purple-500 text-white">Telegram</a>
+    <a href="https://wa.me/+923474965595?text=*Hello+🌝*" target="_blank" class="px-4 py-2 rounded-xl bg-gradient-to-r from-green-500 to-green-600 text-white">WhatsApp</a>
+    <a href="mailto:hsmodzofc@gmail.com" class="px-4 py-2 rounded-xl border glass">Email</a>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer class="max-w-4xl mx-auto w-full text-center py-8 text-sm text-gray-500">
+    © <span id="year"></span> Haseeb Sahil. All Rights Reserved.
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" class="p-3 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg hover:opacity-90">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script>
+    // Year
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Theme toggle with localStorage
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem("theme") || "light";
+    document.body.setAttribute("data-theme", savedTheme);
+    themeToggle.innerHTML = savedTheme === "dark" ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-regular fa-moon"></i>';
+
+    themeToggle.addEventListener('click', (event)=>{
+      event.preventDefault();
+      const current = document.body.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      document.body.setAttribute('data-theme', next);
+      localStorage.setItem("theme", next);
+      themeToggle.innerHTML = next === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-regular fa-moon"></i>';
+    });
+
+    // Back to Top Button
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) {
+        backToTop.style.display = "block";
+      } else {
+        backToTop.style.display = "none";
+      }
+    });
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
